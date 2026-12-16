@@ -38,7 +38,7 @@
     margin:42px 0 16px;font-weight:600}
 
   /* KPI cards */
-  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px}
   .kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
   .kpi .lbl{font-size:13px;color:var(--text);font-weight:600;line-height:1.3}
   .kpi .sub{font-size:11px;color:var(--faint);line-height:1.3;margin-top:2px;min-height:14px}
@@ -49,7 +49,8 @@
   .kpi .accent{height:3px;border-radius:3px;margin-bottom:13px;width:30px}
 
   /* chart grid */
-  .charts{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+  .card{min-width:0}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 18px 8px}
   .card.full{grid-column:1 / -1}
   .section-head{grid-column:1 / -1;font-size:13px;text-transform:uppercase;letter-spacing:.08em;
@@ -86,10 +87,24 @@
   ul.insights li b{color:var(--text)}
   footer{margin-top:48px;color:var(--faint);font-size:12.5px;border-top:1px solid var(--line);
     padding-top:18px;line-height:1.6}
+  @media(max-width:1100px){ .card.full{grid-column:1 / -1} .kpi .val{font-size:30px} }
+  @media(max-width:900px){ .wrap{padding-left:16px;padding-right:16px} h1{font-size:26px} .range{text-align:left} }
   @media(max-width:720px){
-    .kpis{grid-template-columns:repeat(2,1fr)}
-    .charts{grid-template-columns:1fr}
+    .charts{gap:14px}
+    .card{padding:14px 14px 6px}
+    .card .legend{flex-wrap:wrap;gap:6px 14px}
+    .detail{gap:4px 14px;padding:10px 12px}
+    h2{margin:30px 0 12px}
   }
+  @media(max-width:480px){
+    .kpis{grid-template-columns:repeat(2,1fr);gap:10px}
+    .kpi{padding:12px}
+    .kpi .val{font-size:26px}
+    h1{font-size:22px}
+    .glabel{font-size:13px}
+    .detail .dt-m{white-space:normal}
+  }
+  @media(max-width:340px){ .kpis{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -171,7 +186,7 @@ function renderDetail(i){
   const d = days[i];
   detail.innerHTML =
     `<span class="dt-date">${d.label}<span class="dt-hint"> · 2026</span></span>` +
-    metrics.map(m => `<span class="dt-m"><span class="dt-dot" style="background:${cssVar('--'+m.key)}"></span>${m.label}: <b>${d[m.key]!=null ? fmtV(m, d[m.key])+hard(m, d) : '—'}</b></span>`).join('') +
+    metrics.map(m => `<span class="dt-m"><span class="dt-dot" style="background:${cssVar('--'+m.key)}"></span>${m.label}: <b>${d[m.key]!=null ? fmtV(m, d[m.key])+hard(m, d) : 'no data yet'}</b></span>`).join('') +
     (d.milestone ? `<span class="dt-note">${d.milestone}</span>` : '');
 }
 function setActive(i){ updaters.forEach(u => u(i)); renderDetail(i); }
