@@ -7,18 +7,16 @@
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Candosa — Client Summary Daily Trend</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Playfair+Display:wght@400;500&display=swap">
 <style>
-  /* Matches the Candosa Momentum deck: Playfair Display (headlines, numbers) +
-     Hanken Grotesk (labels, body); ink #1A212E, muted #6B7380, accent #F03905, white. */
+  /* Candosa Foundations typography: Suisse Intl (licensed — installed locally or self-hosted
+     via @font-face; falls back to Helvetica/Arial). Palette: ink #1A212E, muted #6B7380,
+     accent #F03905, white. */
   :root{
     --bg:#ffffff; --panel:#ffffff; --panel2:#ffffff; --line:#E3E5E8;
     --text:#1A212E; --muted:#6B7380; --faint:#6B7380;
     --brand:#1A212E; --accent:#F03905; --accent-700:#F03905;
-    --font:"Hanken Grotesk",-apple-system,"Segoe UI",Arial,sans-serif;
-    --font-display:"Playfair Display",Georgia,serif;
+    --font:"Suisse Intl","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --font-display:var(--font);
     --activos:#1A212E; --onboarding:#BFC4C7; --migrados:#6B7380;
     --noMigrados:#3E526B; --trimestre:#F03905; --pctOnboarded:#8F9EB0; --uploads:#3E526B; --waClients:#6B7380; --waMessages:#1A212E; --taxDocs:#BFC4C7;
   }
@@ -30,7 +28,7 @@
     padding-bottom:28px;margin-bottom:36px;border-bottom:1px solid var(--line)}
   .brandmark{font-family:var(--font);font-weight:700;font-size:12px;letter-spacing:.08em;
     color:var(--accent);text-transform:uppercase;margin-bottom:12px}
-  h1{font-family:var(--font-display);font-size:40px;font-weight:400;line-height:1.15;margin:0 0 12px;color:var(--text)}
+  h1{font-family:var(--font-display);font-size:40px;font-weight:500;letter-spacing:-.01em;line-height:1.15;margin:0 0 12px;color:var(--text)}
   .sub{color:var(--muted);font-size:14px}
   .range{color:var(--muted);font-size:12px;text-align:right;line-height:1.6}
   .range b{color:var(--text);font-weight:700}
@@ -43,7 +41,7 @@
   .kpi:first-child{padding-left:0;border-left:0}
   .kpi .lbl{font-size:11px;color:var(--text);font-weight:700}
   .kpi .sub{font-size:11px;color:var(--muted);min-height:14px}
-  .kpi .val{font-family:var(--font-display);font-size:36px;font-weight:400;line-height:1.2}
+  .kpi .val{font-family:var(--font-display);font-size:36px;font-weight:500;letter-spacing:-.01em;line-height:1.2}
   .kpi .ofbase{font-family:var(--font);font-size:12px;font-weight:400;color:var(--muted)}
   .kpi .delta{font-size:12px;font-weight:700}
   .up,.flat{color:var(--text)}.down{color:var(--accent)}
@@ -56,7 +54,7 @@
   .section-head{grid-column:1 / -1;font-size:12px;text-transform:uppercase;letter-spacing:.08em;
     color:var(--accent);font-weight:700;margin:12px 0 -14px}
   .section-head:first-child{margin-top:0}
-  .card h3{margin:0 0 6px;font-family:var(--font-display);font-size:22px;font-weight:400;display:flex;align-items:center;gap:8px}
+  .card h3{margin:0 0 6px;font-family:var(--font-display);font-size:22px;font-weight:500;display:flex;align-items:center;gap:8px}
   .dot{width:8px;height:8px;border-radius:50%}
   .card .explain{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 6px}
   .card .now{color:var(--muted);font-size:12px;margin:0 0 6px}
@@ -72,7 +70,7 @@
   .detail{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;
     padding:0 0 14px;margin-bottom:28px;font-size:13px;display:flex;flex-wrap:wrap;
     gap:6px 22px;align-items:center;min-height:24px}
-  .detail .dt-date{font-family:var(--font-display);font-weight:400;font-size:20px;
+  .detail .dt-date{font-family:var(--font-display);font-weight:500;font-size:20px;
     color:var(--text);margin-right:4px}
   .detail .dt-hint{color:var(--muted);font-weight:400;font-family:var(--font);font-size:12px}
   .detail .dt-m{color:var(--muted);white-space:nowrap}
@@ -177,7 +175,7 @@ const DATA = {
     {"date":"2026-07-01","label":"Jul 1","activos":301,"onboarding":24,"migrados":89,"noMigrados":212,"trimestre":4,"pctOnboarded":67,"migAct":180,"migImp":269,"milestone":"New Q3 2026 quarter opens: 3 Q2 tax filings finalized; first Q3 Stripe subscription invoices paid.","uploads":null,"waClients":null,"waMessages":null,"taxDocs":null}
   ]
 };
-const BUILT = "Dec 18, 2026, 7:29 AM CST";
+const BUILT = "Dec 18, 2026, 7:30 AM CST";
 
 const fmt = n => n.toLocaleString('en-US');
 const fmtV = (m, n) => fmt(n) + (m.unit || '');
